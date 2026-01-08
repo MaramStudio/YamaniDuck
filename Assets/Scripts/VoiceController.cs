@@ -97,7 +97,12 @@ public class VoiceController : MonoBehaviour
             }
 
             // تقتل البطه
-            Destroy(closest);
+            Duck duck = closest.GetComponent<Duck>();
+            if (duck != null)
+            {
+                duck.Die(KillType.Voice); // يزيد الفلوس
+            }
+
         }
     }
 

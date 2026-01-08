@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+
 
 public class TouchController : MonoBehaviour
 {
@@ -16,12 +18,17 @@ public class TouchController : MonoBehaviour
     {
         UpdateCursorPosition();
 
-        // اضغط/المس للتصويب على البطه
+        // ❌ إذا المؤشر فوق UI لا تطلق
+        if (EventSystem.current != null &&
+            EventSystem.current.IsPointerOverGameObject())
+            return;
+
         if (Input.GetMouseButtonDown(0))
         {
             Shoot();
         }
     }
+
 
     void UpdateCursorPosition()
     {
@@ -43,7 +50,12 @@ public class TouchController : MonoBehaviour
         if (hit != null && hit.CompareTag("Duck"))
         {
             Debug.Log("Duck hit by Touch!");
-            Destroy(hit.gameObject);
+            Duck duck = hit.GetComponent<Duck>();
+            if (duck != null)
+            {
+                duck.Die(KillType.Touch); // يزيد الفلوس
+            }
+
         }
     }
 }
