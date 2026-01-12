@@ -12,14 +12,17 @@ EditorBuildSettings:
     path: Assets/Scenes/Start.unity
     guid: ffa6010d9bee2ef449077aeedf02add8
   - enabled: 1
-    path: Assets/Scenes/Aden.unity
-    guid: b4cf07a12c6034744883cd7e878fe5da
+    path: Assets/Scenes/Info.unity
+    guid: 5cabcc80006898048b67062527d11473
   - enabled: 1
     path: Assets/Scenes/Map.unity
     guid: 4847b1a161c067847a7bd07ba3eba235
   - enabled: 1
     path: Assets/Scenes/Sanaa.unity
     guid: 3f84017be7b9afe4d826f8be517e7504
+  - enabled: 1
+    path: Assets/Scenes/Aden.unity
+    guid: b4cf07a12c6034744883cd7e878fe5da
   - enabled: 1
     path: Assets/Scenes/SanaaInfo.unity
     guid: 78ff396f1eb33a34f844569ae7579644

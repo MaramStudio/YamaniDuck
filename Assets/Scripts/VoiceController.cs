@@ -3,78 +3,103 @@ using UnityEngine.UI;
 
 public class VoiceController : MonoBehaviour
 {
-    public string triggerWord = "Moti";       // الكلمة لتصويب البطه
-    public RectTransform cursorImage;         // صورة المؤشر على الشاشة
-    public Camera mainCamera;                 // كاميرا اللعبة
-    public Transform pointTransform;          // النقطة الفعلية للتصويب
+    [Header("Voice Settings")]
+    public float detectionThreshold = 0.12f; // حساسية الصوت
+    public float silenceTime = 0.15f;        // زمن السكون بين المقاطع
+    public float maxInterval = 0.6f;          // أقصى زمن للكلمة
 
-    // ======= كود الصوت محفوظ للتفعيل لاحقًا =======
-    /*
-    public float detectionThreshold = 0.1f;   // شدة الصوت
+    [Header("Aim Settings")]
+    public RectTransform cursorImage;
+    public Camera mainCamera;
+    public Transform pointTransform;
+
     private AudioClip micClip;
     private const int sampleSize = 128;
-    */
+
+    // متغيرات النمط الصوتي
+    private float lastSoundTime;
+    private int soundCount;
 
     void Start()
     {
         if (mainCamera == null)
             mainCamera = Camera.main;
 
-        // ======= كود الصوت محفوظ للتفعيل لاحقًا =======
-        /*
         if (Microphone.devices.Length > 0)
             micClip = Microphone.Start(null, true, 1, 44100);
         else
             Debug.LogWarning("No microphone detected!");
-        */
     }
 
     void Update()
     {
-        // ======= كود الصوت للتفعيل لاحقًا =======
-        /*
         if (micClip != null)
         {
             float[] samples = new float[sampleSize];
-            int pos = Microphone.GetPosition(null) - sampleSize + 1;
+            int pos = Microphone.GetPosition(null) - sampleSize;
             if (pos >= 0)
             {
                 micClip.GetData(samples, pos);
 
                 float level = 0f;
-                foreach (float s in samples) level += Mathf.Abs(s);
+                foreach (float s in samples)
+                    level += Mathf.Abs(s);
                 level /= sampleSize;
 
-                if (level > detectionThreshold && SayTriggerWord())
+                Debug.Log("Mic Level: " + level);
+
+
+                if (level > detectionThreshold)
+                {
+                    if (Time.time - lastSoundTime > silenceTime)
+                        soundCount++;
+
+                    lastSoundTime = Time.time;
+                }
+
+                if (SayTriggerWord())
                 {
                     Shoot();
                 }
             }
         }
-        */
 
-        // مؤقت: نضغط Space للتجربة
+        // زر تجريبي
         if (Input.GetKeyDown(KeyCode.Space))
         {
             Shoot();
         }
     }
 
+    bool SayTriggerWord()
+    {
+        // نمط صوتي قريب من "mo-ti"
+        if (soundCount >= 2 && Time.time - lastSoundTime < maxInterval)
+        {
+            soundCount = 0;
+            return true;
+        }
+
+        // إعادة التصفير إذا طال الوقت
+        if (Time.time - lastSoundTime > maxInterval)
+            soundCount = 0;
+
+        return false;
+    }
+
     void Shoot()
     {
         if (pointTransform == null) return;
 
-        // البحث عن أقرب Duck للنقطة
         GameObject[] ducks = GameObject.FindGameObjectsWithTag("Duck");
         if (ducks.Length == 0) return;
 
         GameObject closest = null;
         float minDist = Mathf.Infinity;
-        Vector3 currentPos = pointTransform.position;
 
         foreach (GameObject duck in ducks)
         {
-            float dist = Vector3.Distance(currentPos, duck.transform.position);
+            float dist = Vector3.Distance(pointTransform.position, duck.transform.position);
             if (dist < minDist)
             {
                 minDist = dist;
@@ -84,34 +109,15 @@ public class VoiceController : MonoBehaviour
 
         if (closest != null)
         {
-            Debug.Log("Duck hit!");
-
-            // نقل المؤشر + النقطة لمكان البطه
             Vector3 duckPos = closest.transform.position;
             pointTransform.position = duckPos;
 
             if (cursorImage != null)
-            {
-                Vector3 screenPos = mainCamera.WorldToScreenPoint(duckPos);
-                cursorImage.position = screenPos;
-            }
+                cursorImage.position = mainCamera.WorldToScreenPoint(duckPos);
 
-            // تقتل البطه
             Duck duck = closest.GetComponent<Duck>();
             if (duck != null)
-            {
-                duck.Die(KillType.Voice); // يزيد الفلوس
-            }
-
+                duck.Die(KillType.Voice);
         }
     }
-
-    // ======= SayTriggerWord() لو تفعّل الصوت لاحقًا =======
-    /*
-    bool SayTriggerWord()
-    {
-        // هنا تضيف كود التعرف على كلمة Moti من المايكروفون
-        return false;
-    }
-    */
 }

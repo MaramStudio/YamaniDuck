@@ -157,7 +157,7 @@ MonoBehaviour:
   maxLives: 3
   currentLives: 0
   lifeRestoreTime: 3600
-  resetProgress: 0
+  resetProgress: 1
 --- !u!4 &372665084
 Transform:
   m_ObjectHideFlags: 0

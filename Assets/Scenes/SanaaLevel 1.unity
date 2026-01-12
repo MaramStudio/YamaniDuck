@@ -802,6 +802,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8150705699346306113, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
+      propertyPath: m_fontSize
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 8150705699346306113, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+    - target: {fileID: 8150705699346306113, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 8150705699346306113, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
     - target: {fileID: 8150705699471293320, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
       propertyPath: m_Alpha
       value: 1
@@ -1786,7 +1802,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 887592370}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1264579880}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: ShowHeartsShop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &887592370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2316,6 +2344,8 @@ MonoBehaviour:
   pauseCanvas: {fileID: 349201218}
   scene: Anger
   fadeDuration: 0.4
+  moneyUI: {fileID: 0}
+  shopItems: []
 --- !u!1 &1318779315
 GameObject:
   m_ObjectHideFlags: 0

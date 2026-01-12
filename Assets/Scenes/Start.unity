@@ -3713,6 +3713,7 @@ GameObject:
   - component: {fileID: 1315787048}
   - component: {fileID: 1315787047}
   - component: {fileID: 1315787046}
+  - component: {fileID: 1315787049}
   m_Layer: 5
   m_Name: Qustion
   m_TagString: Untagged
@@ -3783,7 +3784,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1315787047}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1315787049}
+        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1315787047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3822,6 +3835,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1315787044}
   m_CullTransparentMesh: 1
+--- !u!114 &1315787049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315787044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d98cca25348dad7449b218caf640e963, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneName: Info
 --- !u!1 &1343319844
 GameObject:
   m_ObjectHideFlags: 0
@@ -6439,6 +6465,10 @@ PrefabInstance:
     - target: {fileID: 8150705699471293324, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
       propertyPath: m_Name
       value: HeartStorePanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8150705699471293324, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8150705699471293325, guid: 6307cb14e02dd204abdbdd8e6db34896, type: 3}
       propertyPath: m_Pivot.x
