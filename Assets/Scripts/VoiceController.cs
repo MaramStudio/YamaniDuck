@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class VoiceController : MonoBehaviour
 {
@@ -14,9 +15,10 @@ public class VoiceController : MonoBehaviour
     public Transform pointTransform;
 
     private AudioClip micClip;
-    private string micName;
+    private string micDevice = null; // 👈 مهم جدًا
+
     private const int sampleSize = 128;
-    private int sampleRate = 44100;
+    private int sampleRate = 16000;
 
     private float lastSoundTime;
     private int soundCount;
@@ -27,44 +29,60 @@ public class VoiceController : MonoBehaviour
             mainCamera = Camera.main;
 
 #if UNITY_ANDROID
+        StartCoroutine(RequestAndroidMic());
+#else
+        InitMicrophone();
+#endif
+    }
+
+#if UNITY_ANDROID
+    IEnumerator RequestAndroidMic()
+    {
         if (!Application.HasUserAuthorization(UserAuthorization.Microphone))
         {
             Application.RequestUserAuthorization(UserAuthorization.Microphone);
+            yield return new WaitUntil(() => Application.HasUserAuthorization(UserAuthorization.Microphone));
         }
-#endif
 
         InitMicrophone();
     }
+#endif
 
     void InitMicrophone()
     {
+        // 🧠 ويندوز: استخدم المايك الافتراضي فقط
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+        micDevice = null;
+#else
         if (Microphone.devices.Length == 0)
         {
             Debug.LogError("No microphone detected!");
             return;
         }
+        micDevice = Microphone.devices[0];
+#endif
 
-        micName = Microphone.devices[0];
-        Debug.Log("Using Mic: " + micName);
+        StartCoroutine(StartMic());
+    }
 
-        // جلب Sample Rate المدعوم
-        int minFreq, maxFreq;
-        Microphone.GetDeviceCaps(micName, out minFreq, out maxFreq);
+    IEnumerator StartMic()
+    {
+        if (Microphone.IsRecording(micDevice))
+            Microphone.End(micDevice);
 
-        if (minFreq == 0 && maxFreq == 0)
-            sampleRate = 44100;
-        else
-            sampleRate = Mathf.Clamp(44100, minFreq, maxFreq);
+        micClip = Microphone.Start(micDevice, true, 5, sampleRate);
 
-        micClip = Microphone.Start(micName, true, 1, sampleRate);
+        yield return new WaitUntil(() => Microphone.GetPosition(micDevice) > 0);
+
+        Debug.Log("🎙 Microphone started (default system mic)");
     }
 
     void Update()
     {
-        if (micClip == null || !Microphone.IsRecording(micName))
+        if (micClip == null || !Microphone.IsRecording(micDevice))
             return;
 
-        int micPos = Microphone.GetPosition(micName);
+        int micPos = Microphone.GetPosition(micDevice);
         if (micPos < sampleSize)
             return;
 
@@ -89,15 +107,14 @@ public class VoiceController : MonoBehaviour
             lastSoundTime = Time.time;
         }
 
-        if (SayTriggerWord())
+        if (CheckTrigger())
             Shoot();
 
-        // زر اختبار
         if (Input.GetKeyDown(KeyCode.Space))
             Shoot();
     }
 
-    bool SayTriggerWord()
+    bool CheckTrigger()
     {
         if (soundCount >= 2 && Time.time - lastSoundTime < maxInterval)
         {
@@ -146,7 +163,7 @@ public class VoiceController : MonoBehaviour
 
     void OnDisable()
     {
-        if (Microphone.IsRecording(micName))
-            Microphone.End(micName);
+        if (Microphone.IsRecording(micDevice))
+            Microphone.End(micDevice);
     }
 }
