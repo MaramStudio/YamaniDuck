@@ -1467,7 +1467,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d98cca25348dad7449b218caf640e963, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Sanaa
+  sceneName: SanaaInfo
 --- !u!1 &1798202835
 GameObject:
   m_ObjectHideFlags: 0

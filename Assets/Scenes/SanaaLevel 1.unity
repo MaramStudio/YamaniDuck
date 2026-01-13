@@ -2381,6 +2381,10 @@ MonoBehaviour:
   cursorImage: {fileID: 576824839}
   mainCamera: {fileID: 376387900}
   pointTransform: {fileID: 822297385}
+  randomMoveRadius: 16.58
+  randomSpeed: 21.38
+  shootDuration: 18.21
+  hitRadius: 4.41
 --- !u!4 &1318779317
 Transform:
   m_ObjectHideFlags: 0
