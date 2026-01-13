@@ -8,12 +8,12 @@ public class TutorialController : MonoBehaviour
     [Header("Slides")]
     public GameObject[] slides;
 
-    [Header("Buttons")]
+    [Header("Button")]
     public Button nextButton;
     public TMP_Text nextButtonText;
 
     [Header("Next Scene")]
-    public string nextSceneName = "Main"; // أو Map
+    public string nextSceneName = "Start"; // اسم السين اللي بعدها
 
     private int currentIndex = 0;
 
@@ -28,11 +28,12 @@ public class TutorialController : MonoBehaviour
             slides[i].SetActive(i == index);
 
         nextButtonText.text =
-            (index == slides.Length - 1) ? "ابدأ" : "التالي";
+            (index == slides.Length - 1) ? "Start" : "Next";
     }
 
-    public void Next()
+    public void OnNextButton()
     {
+        Debug.Log("Next button pressed"); // للتأكد
         currentIndex++;
 
         if (currentIndex >= slides.Length)
@@ -45,11 +46,13 @@ public class TutorialController : MonoBehaviour
         }
     }
 
+
     void FinishTutorial()
     {
         PlayerPrefs.SetInt("TutorialShown", 1);
         PlayerPrefs.Save();
 
-        SceneManager.LoadScene(nextSceneName);
+        SceneManager.LoadScene("Start");
     }
+
 }

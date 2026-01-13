@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d6f23d26a792534caddb36bca1105fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  reward: 10
+  coinReward: 10
 --- !u!114 &711581666134977507
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1340,7 +1340,7 @@ MonoBehaviour:
   - {fileID: 960407091}
   - {fileID: 875183620}
   - {fileID: 19894494}
-  spawnInterval: 0.7
+  spawnInterval: 0.9
 --- !u!4 &680490667
 Transform:
   m_ObjectHideFlags: 0
@@ -2375,7 +2375,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90fba89fe81432943873949db9665c75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerWord: Moti
+  detectionThreshold: 0.06
+  silenceTime: 0.09
+  maxInterval: 0.24
   cursorImage: {fileID: 576824839}
   mainCamera: {fileID: 376387900}
   pointTransform: {fileID: 822297385}
