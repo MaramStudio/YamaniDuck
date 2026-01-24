@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd5d5b5357cf5274e9eebfe1307c7b7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 8
+  speed: 9
   lifeTime: 2.8
 --- !u!58 &8164025674406239465
 CircleCollider2D:

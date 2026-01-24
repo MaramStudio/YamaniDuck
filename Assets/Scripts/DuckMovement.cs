@@ -2,18 +2,21 @@ using UnityEngine;
 
 public class DuckMovement : MonoBehaviour
 {
-    public float speed = 2f;        // سرعة حركة البطه
-    public float lifeTime = 5f;     // وقت الاختفاء
+    public float lifeTime = 5f;
+    private float speed;
 
     void Start()
     {
-        // تدمر البطه بعد lifeTime ثانية
+        if (GameManager.Instance != null)
+            speed = GameManager.Instance.currentDuckSpeed;
+        else
+            speed = 2f; // احتياطي
+
         Destroy(gameObject, lifeTime);
     }
 
     void Update()
     {
-        // تتحرك من اليمين لليسار
         transform.Translate(Vector3.left * speed * Time.deltaTime);
     }
 }

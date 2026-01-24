@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Welcome.unity
     guid: 0c5a715ea6d918f4cae40d0c610b2559
   - enabled: 1
+    path: Assets/Scenes/PlayTutorial.unity
+    guid: c16ade36472ae854eb4ad2be5457b328
+  - enabled: 1
     path: Assets/Scenes/Start.unity
     guid: ffa6010d9bee2ef449077aeedf02add8
   - enabled: 1
@@ -32,6 +35,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SanaaLevel 1.unity
     guid: 5816091ecea6d6a458fe30b6e9e0a5dd
+  - enabled: 1
+    path: Assets/Scenes/SanaaLevel 2.unity
+    guid: 6ee5a12d3fa019540a169d1859b31202
+  - enabled: 1
+    path: Assets/Scenes/SanaaLevel 3.unity
+    guid: 76bc8f38e0a38e142ae87709fcf66a87
+  - enabled: 1
+    path: Assets/Scenes/SanaaLevel 4.unity
+    guid: 4b378da960873bf4fba31db0355da969
+  - enabled: 1
+    path: Assets/Scenes/SanaaLevel 5.unity
+    guid: c88a9eee083fab743b389827ee1e11c7
   - enabled: 1
     path: Assets/Scenes/laugh.unity
     guid: a240b5b3280d5e44c834385e7076e5ae

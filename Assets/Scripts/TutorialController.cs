@@ -6,6 +6,14 @@ using System.Collections;
 
 public class TutorialController : MonoBehaviour
 {
+    [Header("Tutorial ID")]
+    [Tooltip("اسم فريد لكل Tutorial (مثال: MainMenu, Gameplay, Settings)")]
+    public string tutorialId = "MainMenu";
+
+    [Header("Debug / Inspector")]
+    [Tooltip("إذا مشيك عليه، يعيد التوتوريال مرة واحدة ثم يطفي نفسه")]
+    public bool resetTutorialInInspector = false;
+
     [Header("Slides")]
     public GameObject[] slides;
 
@@ -15,9 +23,9 @@ public class TutorialController : MonoBehaviour
 
     [Header("Buttons")]
     public Button nextButton;
-    public Button saveButton;   // زر الحفظ داخل Slide_2
+    public Button saveButton;
 
-    [Header("Name Input (Slide_2)")]
+    [Header("Name Input (Optional)")]
     public TMP_InputField nameInput;
 
     [Header("Next Scene")]
@@ -28,6 +36,28 @@ public class TutorialController : MonoBehaviour
 
     void Start()
     {
+        string key = "TutorialShown_" + tutorialId;
+
+        // 🔁 Reset من Inspector (مرة واحدة فقط)
+        if (resetTutorialInInspector)
+        {
+            PlayerPrefs.DeleteKey(key);
+            PlayerPrefs.Save();
+
+            resetTutorialInInspector = false;
+
+#if UNITY_EDITOR
+            UnityEditor.EditorUtility.SetDirty(this);
+#endif
+        }
+
+        // ✅ لو التوتوريال اشتغل من قبل → انتقل مباشرة
+        if (PlayerPrefs.GetInt(key, 0) == 1)
+        {
+            SceneManager.LoadScene(nextSceneName);
+            return;
+        }
+
         ShowSlide(0);
     }
 
@@ -35,13 +65,9 @@ public class TutorialController : MonoBehaviour
     {
         for (int i = 0; i < slides.Length; i++)
             slides[i].SetActive(i == index);
-
-        // زر Next يختفي في سلايد الاسم
-        if (nextButton != null)
-            nextButton.gameObject.SetActive(index != 2);
     }
 
-    // زر Next العادي
+    // زر Next
     public void OnNextButton()
     {
         if (isTransitioning) return;
@@ -54,19 +80,23 @@ public class TutorialController : MonoBehaviour
             StartCoroutine(FadeTransition(currentIndex));
     }
 
-    // زر Save داخل Slide_2
+    // زر Save
     public void OnSaveName()
     {
         if (isTransitioning) return;
 
-        if (string.IsNullOrWhiteSpace(nameInput.text))
-            return; // ما نسوي شي لو فاضي
+        if (nameInput != null)
+        {
+            PlayerPrefs.SetString("PlayerName", nameInput.text);
+            PlayerPrefs.Save();
+        }
 
-        PlayerPrefs.SetString("PlayerName", nameInput.text);
-        PlayerPrefs.Save();
+        currentIndex++; // ✅ بدل رقم ثابت
 
-        currentIndex = 3; // ننتقل للسلايد اللي بعده
-        StartCoroutine(FadeTransition(currentIndex));
+        if (currentIndex >= slides.Length)
+            FinishTutorial();
+        else
+            StartCoroutine(FadeTransition(currentIndex));
     }
 
     IEnumerator FadeTransition(int nextIndex)
@@ -96,7 +126,9 @@ public class TutorialController : MonoBehaviour
 
     void FinishTutorial()
     {
-        PlayerPrefs.SetInt("TutorialShown", 1);
+        string key = "TutorialShown_" + tutorialId;
+
+        PlayerPrefs.SetInt(key, 1);
         PlayerPrefs.Save();
 
         SceneManager.LoadScene(nextSceneName);

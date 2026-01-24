@@ -157,6 +157,27 @@ MonoBehaviour:
   maxLives: 3
   currentLives: 0
   lifeRestoreTime: 3600
+  ducksKilled: 0
+  ducksToWin: 10
+  currentDuckSpeed: 0
+  levels:
+  - sceneName: SanaaLevel 1
+    ducksToWin: 10
+    duckSpeed: 10
+  - sceneName: SanaaLevel 2
+    ducksToWin: 15
+    duckSpeed: 12
+  - sceneName: SanaaLevel 3
+    ducksToWin: 20
+    duckSpeed: 14
+  - sceneName: SanaaLevel 4
+    ducksToWin: 30
+    duckSpeed: 16
+  - sceneName: SanaaLevel 5
+    ducksToWin: 50
+    duckSpeed: 18
+  currentLevelIndex: 9
+  levelCompleteScene: Win
   resetProgress: 1
 --- !u!4 &372665084
 Transform:

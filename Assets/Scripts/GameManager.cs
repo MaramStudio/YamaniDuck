@@ -1,9 +1,25 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum InputMode
 {
     Touch,
     Voice
+}
+
+// public enum KillType
+// {
+//     Touch,
+//     Voice,
+//     Danger
+// }
+
+[System.Serializable]
+public class LevelData
+{
+    public string sceneName;    // اسم السين
+    public int ducksToWin;      // عدد البط المطلوب للفوز
+    public float duckSpeed;     // سرعة البط في هذه المرحلة
 }
 
 public class GameManager : MonoBehaviour
@@ -16,7 +32,6 @@ public class GameManager : MonoBehaviour
     // ================== Money ==================
     [Header("Money")]
     public int money;
-
     public delegate void OnMoneyChanged(int newMoney);
     public event OnMoneyChanged onMoneyChanged;
 
@@ -24,7 +39,6 @@ public class GameManager : MonoBehaviour
     [Header("Lives / Hearts")]
     public int maxLives = 3;
     public int currentLives;
-
     public float lifeRestoreTime = 3600f;
     private float nextLifeTime;
 
@@ -34,8 +48,21 @@ public class GameManager : MonoBehaviour
     public delegate void OnLifeCountdown(float remainingSeconds);
     public event OnLifeCountdown onLifeCountdown;
 
-    // ================== Debug / Reset ==================
-    [Header("Debug / Reset")]
+    // ================== Ducks ==================
+    [Header("Ducks Progress")]
+    public int ducksKilled;
+    public int ducksToWin;
+    public float currentDuckSpeed;
+    private bool levelFinished;
+
+    // ================== Levels ==================
+    [Header("Levels")]
+    public LevelData[] levels;
+    public int currentLevelIndex;
+    public string levelCompleteScene = "LevelComplete";
+
+    // ================== Debug ==================
+    [Header("Debug")]
     public bool resetProgress;
 
     void Awake()
@@ -45,12 +72,16 @@ public class GameManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            // **تحميل القيم قبل أي شيء**
             LoadMoney();
             LoadLives();
             LoadInputMode();
 
-            // تحديث واجهات UI فوراً
+            // ❗ لا نحمل المرحلة من PlayerPrefs هنا
+            currentLevelIndex = 0;
+
+            // 🔹 إضافة حدث SceneLoaded لتحديث المرحلة تلقائيًا
+            SceneManager.sceneLoaded += OnSceneLoaded;
+
             onMoneyChanged?.Invoke(money);
             onLivesChanged?.Invoke(currentLives, maxLives);
         }
@@ -71,50 +102,111 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ================== Input Mode ==================
-    public void SetInputMode(InputMode mode)
+    // ================== LEVEL CONTROL ==================
+
+    // ⭐ تُستدعى عند دخول أي مرحلة
+    public void StartLevel()
     {
-        CurrentInputMode = mode;
-        PlayerPrefs.SetInt("InputMode", (int)mode);
-        PlayerPrefs.Save();
+        if (currentLevelIndex < 0 || currentLevelIndex >= levels.Length) return;
+
+        ducksKilled = 0;
+        levelFinished = false;
+
+        ducksToWin = levels[currentLevelIndex].ducksToWin;
+        currentDuckSpeed = levels[currentLevelIndex].duckSpeed;
+
+        Debug.Log(
+            $"Start Level {currentLevelIndex + 1} | Ducks: {ducksToWin} | Speed: {currentDuckSpeed}"
+        );
     }
 
-    void LoadInputMode()
+    // ⭐ زر الخريطة (اختيار مرحلة)
+    public void SelectLevel(int levelIndex)
     {
-        CurrentInputMode = (InputMode)PlayerPrefs.GetInt("InputMode", 0);
+        if (levelIndex < 0 || levelIndex >= levels.Length) return;
+
+        currentLevelIndex = levelIndex;
+        ducksKilled = 0;
+        levelFinished = false;
+
+        SceneManager.LoadScene(levels[levelIndex].sceneName);
+    }
+
+    // ⭐ زر Next Level
+    public void LoadNextLevel()
+    {
+        currentLevelIndex++;
+
+        // حفظ أعلى مرحلة مفتوحة
+        int unlocked = PlayerPrefs.GetInt("UnlockedLevel", 0);
+        if (currentLevelIndex > unlocked)
+        {
+            PlayerPrefs.SetInt("UnlockedLevel", currentLevelIndex);
+            PlayerPrefs.Save();
+        }
+
+        if (currentLevelIndex < levels.Length)
+        {
+            SceneManager.LoadScene(levels[currentLevelIndex].sceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene("GameWin");
+        }
+    }
+
+    // ⭐ زر Replay
+    public void ReplayLevel()
+    {
+        ducksKilled = 0;
+        levelFinished = false;
+
+        SceneManager.LoadScene(levels[currentLevelIndex].sceneName);
+    }
+
+    // ================== DUCK LOGIC ==================
+    public void DuckKilled(KillType type)
+    {
+        if (levelFinished) return;
+
+        if (type == KillType.Touch || type == KillType.Voice)
+        {
+            ducksKilled++;
+            Debug.Log($"Ducks: {ducksKilled} / {ducksToWin}");
+
+            if (ducksKilled >= ducksToWin)
+            {
+                levelFinished = true;
+                SceneManager.LoadScene(levelCompleteScene);
+            }
+        }
     }
 
     // ================== Money ==================
     public void AddMoney(int amount)
     {
         money += amount;
-        SaveMoney();
+        PlayerPrefs.SetInt("Money", money);
         onMoneyChanged?.Invoke(money);
     }
 
     public bool SpendMoney(int amount)
     {
-        if (money < amount)
-            return false;
+        if (money < amount) return false;
 
         money -= amount;
-        SaveMoney();
+        PlayerPrefs.SetInt("Money", money);
         onMoneyChanged?.Invoke(money);
         return true;
     }
 
-    void SaveMoney()
-    {
-        PlayerPrefs.SetInt("Money", money);
-    }
-
     void LoadMoney()
     {
-        // إذا لم توجد قيمة محفوظة، استخدم 0
         money = PlayerPrefs.GetInt("Money", 0);
     }
 
-    // ================== Lives / Hearts ==================
+
+    // ================== LIVES ==================
     public void LoseLife(int amount)
     {
         currentLives -= amount;
@@ -122,23 +214,16 @@ public class GameManager : MonoBehaviour
 
         onLivesChanged?.Invoke(currentLives, maxLives);
 
-        // **فتح متجر القلوب مباشرة لو انتهت القلوب**
-        if (currentLives == 0)
+        if (currentLives == 0 && UIManager.Instance != null)
         {
-            Debug.Log("No hearts left! Show Hearts Shop.");
-            if (UIManager.Instance != null)
-            {
-                UIManager.Instance.ShowHeartsShop();
-                Time.timeScale = 0f;
-            }
+            UIManager.Instance.ShowHeartsShop();
+            Time.timeScale = 0f;
         }
     }
 
     public void AddLife(int amount = 1)
     {
-        currentLives += amount;
-        currentLives = Mathf.Clamp(currentLives, 0, maxLives);
-
+        currentLives = Mathf.Clamp(currentLives + amount, 0, maxLives);
         SaveLives();
         onLivesChanged?.Invoke(currentLives, maxLives);
     }
@@ -171,18 +256,49 @@ public class GameManager : MonoBehaviour
         nextLifeTime = PlayerPrefs.GetFloat("NextLifeTime", Time.time);
     }
 
-    // ================== Reset Progress ==================
+    // ================== INPUT MODE ==================
+    public void SetInputMode(InputMode mode)
+    {
+        CurrentInputMode = mode;
+        PlayerPrefs.SetInt("InputMode", (int)mode);
+        PlayerPrefs.Save();
+    }
+
+    void LoadInputMode()
+    {
+        CurrentInputMode = (InputMode)PlayerPrefs.GetInt("InputMode", 0);
+    }
+
+    // ================== RESET ==================
     public void ResetProgress()
     {
         money = 0;
-        SaveMoney();
-        onMoneyChanged?.Invoke(money);
+        PlayerPrefs.SetInt("Money", 0);
 
         currentLives = maxLives;
         nextLifeTime = Time.time + lifeRestoreTime;
         SaveLives();
-        onLivesChanged?.Invoke(currentLives, maxLives);
 
-        Debug.Log("Progress Reset!");
+        PlayerPrefs.SetInt("UnlockedLevel", 0);
+        PlayerPrefs.Save();
+
+        ducksKilled = 0;
+        levelFinished = false;
+
+        Debug.Log("Progress Reset");
+    }
+
+    // ================== SCENE LOADED ==================
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        for (int i = 0; i < levels.Length; i++)
+        {
+            if (scene.name == levels[i].sceneName)
+            {
+                currentLevelIndex = i;
+                StartLevel(); // تصفير العداد + ضبط السرعة
+                break;
+            }
+        }
     }
 }

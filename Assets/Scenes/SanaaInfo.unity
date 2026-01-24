@@ -355,6 +355,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3368c7ac4a42a4343bd4d272beb76c53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tutorialId: SanaaInfo
+  resetTutorialInInspector: 1
   slides:
   - {fileID: 1423471294}
   - {fileID: 1550354837}
@@ -363,7 +365,7 @@ MonoBehaviour:
   nextButton: {fileID: 598108021}
   saveButton: {fileID: 0}
   nameInput: {fileID: 0}
-  nextSceneName: Sanaa
+  nextSceneName: SanaaLevel 1
 --- !u!4 &461356431
 Transform:
   m_ObjectHideFlags: 0
