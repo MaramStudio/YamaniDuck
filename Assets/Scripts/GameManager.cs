@@ -76,10 +76,8 @@ public class GameManager : MonoBehaviour
             LoadLives();
             LoadInputMode();
 
-            // ❗ لا نحمل المرحلة من PlayerPrefs هنا
             currentLevelIndex = 0;
 
-            // 🔹 إضافة حدث SceneLoaded لتحديث المرحلة تلقائيًا
             SceneManager.sceneLoaded += OnSceneLoaded;
 
             onMoneyChanged?.Invoke(money);
@@ -103,8 +101,6 @@ public class GameManager : MonoBehaviour
     }
 
     // ================== LEVEL CONTROL ==================
-
-    // ⭐ تُستدعى عند دخول أي مرحلة
     public void StartLevel()
     {
         if (currentLevelIndex < 0 || currentLevelIndex >= levels.Length) return;
@@ -120,7 +116,6 @@ public class GameManager : MonoBehaviour
         );
     }
 
-    // ⭐ زر الخريطة (اختيار مرحلة)
     public void SelectLevel(int levelIndex)
     {
         if (levelIndex < 0 || levelIndex >= levels.Length) return;
@@ -131,13 +126,10 @@ public class GameManager : MonoBehaviour
 
         SceneManager.LoadScene(levels[levelIndex].sceneName);
     }
-
-    // ⭐ زر Next Level
     public void LoadNextLevel()
     {
         currentLevelIndex++;
 
-        // حفظ أعلى مرحلة مفتوحة
         int unlocked = PlayerPrefs.GetInt("UnlockedLevel", 0);
         if (currentLevelIndex > unlocked)
         {
@@ -155,7 +147,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ⭐ زر Replay
     public void ReplayLevel()
     {
         ducksKilled = 0;
