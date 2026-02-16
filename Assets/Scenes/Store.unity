@@ -123,6 +123,67 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &66886853
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 66886855}
+  - component: {fileID: 66886854}
+  m_Layer: 0
+  m_Name: CharacterShopManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &66886854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66886853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c11af2def82d374ca6d3ce3fc8f25c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characters:
+  - id: 1
+    price: 150
+  - id: 2
+    price: 150
+  - id: 3
+    price: 290
+  - id: 4
+    price: 290
+  - id: 5
+    price: 300
+  - id: 6
+    price: 320
+  - id: 7
+    price: 490
+  - id: 8
+    price: 500
+--- !u!4 &66886855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66886853}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 875.63226, y: 541.78064, z: 6.2497535}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &88334488
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,6 +196,7 @@ GameObject:
   - component: {fileID: 88334492}
   - component: {fileID: 88334491}
   - component: {fileID: 88334490}
+  - component: {fileID: 88334493}
   m_Layer: 5
   m_Name: Index03
   m_TagString: Untagged
@@ -207,7 +269,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 88334491}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &88334491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,6 +320,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 88334488}
   m_CullTransparentMesh: 1
+--- !u!114 &88334493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88334488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 3
+  unlockAtLevel: 1
+  buyButton: {fileID: 88334490}
+  lockObj: {fileID: 920359349}
+  characterImage: {fileID: 1227933223}
 --- !u!1 &109775052
 GameObject:
   m_ObjectHideFlags: 0
@@ -1036,6 +1127,7 @@ GameObject:
   - component: {fileID: 314825700}
   - component: {fileID: 314825699}
   - component: {fileID: 314825698}
+  - component: {fileID: 314825701}
   m_Layer: 5
   m_Name: Index01
   m_TagString: Untagged
@@ -1108,7 +1200,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 314825699}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &314825699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1147,6 +1251,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 314825696}
   m_CullTransparentMesh: 1
+--- !u!114 &314825701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314825696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 1
+  unlockAtLevel: 0
+  buyButton: {fileID: 314825698}
+  lockObj: {fileID: 0}
+  characterImage: {fileID: 216717937}
 --- !u!1 &318494875
 GameObject:
   m_ObjectHideFlags: 0
@@ -1159,6 +1280,7 @@ GameObject:
   - component: {fileID: 318494879}
   - component: {fileID: 318494878}
   - component: {fileID: 318494877}
+  - component: {fileID: 318494880}
   m_Layer: 5
   m_Name: Index04
   m_TagString: Untagged
@@ -1231,7 +1353,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 318494878}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 4
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &318494878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1270,6 +1404,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 318494875}
   m_CullTransparentMesh: 1
+--- !u!114 &318494880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318494875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 4
+  unlockAtLevel: 2
+  buyButton: {fileID: 318494877}
+  lockObj: {fileID: 1353724633}
+  characterImage: {fileID: 1361383853}
 --- !u!1 &333301592
 GameObject:
   m_ObjectHideFlags: 0
@@ -1435,7 +1586,7 @@ GameObject:
   - component: {fileID: 443027365}
   - component: {fileID: 443027364}
   m_Layer: 5
-  m_Name: Money
+  m_Name: Money Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2302,6 +2453,7 @@ GameObject:
   - component: {fileID: 719431679}
   - component: {fileID: 719431678}
   - component: {fileID: 719431677}
+  - component: {fileID: 719431680}
   m_Layer: 5
   m_Name: Index06
   m_TagString: Untagged
@@ -2374,7 +2526,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 719431678}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 6
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &719431678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2413,6 +2577,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 719431675}
   m_CullTransparentMesh: 1
+--- !u!114 &719431680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719431675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 6
+  unlockAtLevel: 5
+  buyButton: {fileID: 719431677}
+  lockObj: {fileID: 555166154}
+  characterImage: {fileID: 2136974465}
 --- !u!1 &746548369
 GameObject:
   m_ObjectHideFlags: 0
@@ -2570,6 +2751,7 @@ GameObject:
   - component: {fileID: 789969774}
   - component: {fileID: 789969773}
   - component: {fileID: 789969772}
+  - component: {fileID: 789969775}
   m_Layer: 5
   m_Name: Index08
   m_TagString: Untagged
@@ -2642,7 +2824,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 789969773}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 8
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &789969773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2681,6 +2875,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 789969770}
   m_CullTransparentMesh: 1
+--- !u!114 &789969775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789969770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 8
+  unlockAtLevel: 5
+  buyButton: {fileID: 789969772}
+  lockObj: {fileID: 1215862157}
+  characterImage: {fileID: 1149240386}
 --- !u!1 &811672011
 GameObject:
   m_ObjectHideFlags: 0
@@ -2981,8 +3192,9 @@ GameObject:
   - component: {fileID: 1064279646}
   - component: {fileID: 1064279645}
   - component: {fileID: 1064279644}
+  - component: {fileID: 1064279647}
   m_Layer: 5
-  m_Name: Index05
+  m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3053,7 +3265,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1064279645}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 5
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1064279645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3092,6 +3316,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1064279642}
   m_CullTransparentMesh: 1
+--- !u!114 &1064279647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064279642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 5
+  unlockAtLevel: 4
+  buyButton: {fileID: 1064279644}
+  lockObj: {fileID: 1550323748}
+  characterImage: {fileID: 412499150}
 --- !u!1 &1071451823
 GameObject:
   m_ObjectHideFlags: 0
@@ -3641,7 +3882,7 @@ GameObject:
   - component: {fileID: 1550323751}
   - component: {fileID: 1550323750}
   m_Layer: 5
-  m_Name: Image (2)
+  m_Name: lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3871,6 +4112,7 @@ GameObject:
   - component: {fileID: 1758963596}
   - component: {fileID: 1758963595}
   - component: {fileID: 1758963594}
+  - component: {fileID: 1758963597}
   m_Layer: 5
   m_Name: Index07
   m_TagString: Untagged
@@ -3943,7 +4185,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1758963595}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 6
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1758963595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3982,6 +4236,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1758963592}
   m_CullTransparentMesh: 1
+--- !u!114 &1758963597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1758963592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 6
+  unlockAtLevel: 5
+  buyButton: {fileID: 1758963594}
+  lockObj: {fileID: 1816912189}
+  characterImage: {fileID: 1754910556}
 --- !u!1 &1759625412
 GameObject:
   m_ObjectHideFlags: 0
@@ -4129,6 +4400,7 @@ GameObject:
   - component: {fileID: 1783533369}
   - component: {fileID: 1783533368}
   - component: {fileID: 1783533367}
+  - component: {fileID: 1783533370}
   m_Layer: 5
   m_Name: Index02
   m_TagString: Untagged
@@ -4201,7 +4473,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1783533368}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 66886854}
+        m_TargetAssemblyTypeName: CharacterShopManager, Assembly-CSharp
+        m_MethodName: BuyCharacter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1783533368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4240,6 +4524,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1783533365}
   m_CullTransparentMesh: 1
+--- !u!114 &1783533370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783533365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a95d247b54d245b6da14de8bff124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterID: 2
+  unlockAtLevel: 0
+  buyButton: {fileID: 1783533367}
+  lockObj: {fileID: 0}
+  characterImage: {fileID: 1888745121}
 --- !u!1 &1816912189
 GameObject:
   m_ObjectHideFlags: 0

@@ -178,7 +178,7 @@ MonoBehaviour:
     duckSpeed: 16
   currentLevelIndex: 9
   levelCompleteScene: Win
-  resetProgress: 0
+  resetProgress: 1
 --- !u!4 &372665084
 Transform:
   m_ObjectHideFlags: 0
