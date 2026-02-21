@@ -10,7 +10,7 @@ public class DuckMovement : MonoBehaviour
         if (GameManager.Instance != null)
             speed = GameManager.Instance.currentDuckSpeed;
         else
-            speed = 2f; // احتياطي
+            speed = 2f;
 
         Destroy(gameObject, lifeTime);
     }

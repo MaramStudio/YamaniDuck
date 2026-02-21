@@ -4,23 +4,20 @@ using UnityEngine.UI;
 public class HeartsShopItem : MonoBehaviour
 {
     [Header("Config")]
-    public int heartsAmount;      // عدد القلوب لهذا الزر
-    public int price;             // سعر هذا الزر
+    public int heartsAmount;
+    public int price;
 
     [Header("UI")]
-    public Button buyButton;      // زر الشراء
-    public GameObject lockImage;  // صورة القفل إذا المال قليل
+    public Button buyButton;
+    public GameObject lockImage;
 
     void Start()
     {
-        // تحديث حالة الزر عند البداية
         UpdateState();
 
-        // نتابع تغيّر المال عند GameManager
         if (GameManager.Instance != null)
             GameManager.Instance.onMoneyChanged += OnMoneyChanged;
 
-        // ربط الزر بوظيفة الشراء
         if (buyButton != null)
             buyButton.onClick.AddListener(Buy);
     }
@@ -39,7 +36,7 @@ public class HeartsShopItem : MonoBehaviour
         UpdateState();
     }
 
-    public void UpdateState()   // <-- خليها public
+    public void UpdateState()
     {
         if (GameManager.Instance == null) return;
 
@@ -59,16 +56,13 @@ public class HeartsShopItem : MonoBehaviour
 
         if (gm.money < price)
         {
-            // يظهر رسالة "فلوسك غير كافية"
             UIManager.Instance.ShowNotEnoughMoney();
             return;
         }
 
-        // خصم الفلوس وإضافة القلوب
         gm.SpendMoney(price);
         gm.AddLife(heartsAmount);
 
-        // إخفاء المتجر واستئناف اللعب
         UIManager.Instance.HideHeartsShop();
         Time.timeScale = 1f;
     }

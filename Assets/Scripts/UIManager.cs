@@ -24,8 +24,8 @@ public class UIManager : MonoBehaviour
     public float fadeDuration = 0.4f;
 
     [Header("References")]
-    public MoneyUI moneyUI;                       // أضف هذا
-    public HeartsShopItem[] shopItems;            // وأضف هذا
+    public MoneyUI moneyUI;
+    public HeartsShopItem[] shopItems;
 
     void Awake()
     {

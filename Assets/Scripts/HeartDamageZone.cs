@@ -15,7 +15,7 @@ public class HeartDamageZone : MonoBehaviour
         Duck duck = other.GetComponent<Duck>();
         if (duck != null)
         {
-            // لو القلوب صفر، نوقف اللعب أو نفتح متجر القلوب مباشرة
+            // لو القلوب صفر نوقف اللعبه أو نفتح متجر القلوب
             if (GameManager.Instance.currentLives <= 0)
             {
                 Debug.Log("No hearts left! Showing Hearts Shop.");
@@ -23,17 +23,12 @@ public class HeartDamageZone : MonoBehaviour
                 return;
             }
 
-            // قتل البطه
             duck.Die();
-
-            // نقص قلب واحد
             GameManager.Instance.LoseLife(damageAmount);
 
-            // ⭐ اهتزاز الكاميرا
             if (CameraShake.Instance != null)
                 CameraShake.Instance.Shake(cameraShakeDuration, cameraShakeMagnitude);
 
-            // ⭐ وميض أحمر
             if (RedFlash.Instance != null)
                 RedFlash.Instance.Flash(redFlashDuration);
 

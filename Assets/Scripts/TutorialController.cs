@@ -38,7 +38,6 @@ public class TutorialController : MonoBehaviour
     {
         string key = "TutorialShown_" + tutorialId;
 
-        // 🔁 Reset من Inspector (مرة واحدة فقط)
         if (resetTutorialInInspector)
         {
             PlayerPrefs.DeleteKey(key);
@@ -51,7 +50,6 @@ public class TutorialController : MonoBehaviour
 #endif
         }
 
-        // ✅ لو التوتوريال اشتغل من قبل → انتقل مباشرة
         if (PlayerPrefs.GetInt(key, 0) == 1)
         {
             SceneManager.LoadScene(nextSceneName);
@@ -67,7 +65,6 @@ public class TutorialController : MonoBehaviour
             slides[i].SetActive(i == index);
     }
 
-    // زر Next
     public void OnNextButton()
     {
         if (isTransitioning) return;
@@ -80,7 +77,6 @@ public class TutorialController : MonoBehaviour
             StartCoroutine(FadeTransition(currentIndex));
     }
 
-    // زر Save
     public void OnSaveName()
     {
         if (isTransitioning) return;
@@ -91,7 +87,7 @@ public class TutorialController : MonoBehaviour
             PlayerPrefs.Save();
         }
 
-        currentIndex++; // ✅ بدل رقم ثابت
+        currentIndex++;
 
         if (currentIndex >= slides.Length)
             FinishTutorial();

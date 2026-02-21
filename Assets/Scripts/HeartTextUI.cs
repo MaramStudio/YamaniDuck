@@ -6,7 +6,7 @@ public class HeartTextUI : MonoBehaviour
 {
     public TMP_Text heartText;
     public TMP_Text countdownText;
-    public Button addButton; // يظهر عند نفاد القلوب
+    public Button addButton;
 
     void OnEnable()
     {
@@ -35,7 +35,6 @@ public class HeartTextUI : MonoBehaviour
     {
         heartText.text = current.ToString();
 
-        // لو كلها خسر
         addButton.gameObject.SetActive(current <= 0);
     }
 

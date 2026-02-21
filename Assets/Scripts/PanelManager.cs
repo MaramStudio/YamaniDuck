@@ -8,10 +8,10 @@ public class PanelManager : MonoBehaviour
 
     private void Start()
     {
-        CloseAllPanels(); // كل شيء مغلق بالبداية
+        CloseAllPanels();
     }
 
-    // ===== فتح Panels =====
+    // ===== فتح الواجهات =====
     public void ShowCharacterShop()
     {
         CloseAllPanels();
@@ -24,7 +24,7 @@ public class PanelManager : MonoBehaviour
         OpenPanel(heartsShopPanel);
     }
 
-    // ===== غلق Panels =====
+    // ===== غلق الواجهات =====
     public void HidePanel(CanvasGroup panel)
     {
         if (panel != null)

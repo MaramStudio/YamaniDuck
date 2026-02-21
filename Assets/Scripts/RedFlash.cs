@@ -15,7 +15,7 @@ public class RedFlash : MonoBehaviour
             Destroy(gameObject);
 
         panel = GetComponent<Image>();
-        panel.color = new Color(1, 0, 0, 0); // شفاف بالافتراضي
+        panel.color = new Color(1, 0, 0, 0);
     }
 
     public void Flash(float duration)
@@ -25,7 +25,7 @@ public class RedFlash : MonoBehaviour
 
     private IEnumerator FlashRoutine(float duration)
     {
-        panel.color = new Color(1, 0, 0, 0.5f); // نصف شفافية
+        panel.color = new Color(1, 0, 0, 0.5f);
         yield return new WaitForSeconds(duration);
         panel.color = new Color(1, 0, 0, 0);
     }

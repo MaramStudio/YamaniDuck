@@ -15,7 +15,7 @@ public class VoiceController : MonoBehaviour
     public Transform pointTransform;
 
     private AudioClip micClip;
-    private string micDevice = null; // 👈 مهم جدًا
+    private string micDevice = null;
 
     private const int sampleSize = 128;
     private int sampleRate = 16000;
@@ -50,7 +50,6 @@ public class VoiceController : MonoBehaviour
 
     void InitMicrophone()
     {
-        // 🧠 ويندوز: استخدم المايك الافتراضي فقط
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         micDevice = null;
 #else

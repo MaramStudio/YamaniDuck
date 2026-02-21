@@ -7,7 +7,6 @@ public class MoneyUI : MonoBehaviour
 
     void Awake()
     {
-        // تحديث فوري عند الإنشاء
         RefreshMoney();
     }
 
@@ -32,7 +31,6 @@ public class MoneyUI : MonoBehaviour
             moneyText.text = value.ToString();
     }
 
-    // دالة عامة لتحديث المال
     public void RefreshMoney()
     {
         if (moneyText != null && GameManager.Instance != null)

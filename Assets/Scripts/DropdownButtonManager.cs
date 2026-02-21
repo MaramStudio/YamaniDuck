@@ -47,7 +47,7 @@ public class DropdownButtonManager : MonoBehaviour
         }
     }
 
-    // ===== Fade In =====
+    // ===== التلاشي =====
     private IEnumerator FadeIn(Image img, float duration)
     {
         Color c = img.color;
@@ -66,7 +66,7 @@ public class DropdownButtonManager : MonoBehaviour
         img.color = c;
     }
 
-    // ===== Fade Out + Disable =====
+    // ===== التلاشي للخروج + إلغاء التفعيل =====
     private IEnumerator FadeOutAndDisable(Image img, float duration)
     {
         Color c = img.color;

@@ -17,7 +17,7 @@ public enum InputMode
 [System.Serializable]
 public class LevelData
 {
-    public string sceneName;    // اسم السين
+    public string sceneName;
     public int ducksToWin;      // عدد البط المطلوب للفوز
     public float duckSpeed;     // سرعة البط في هذه المرحلة
 }
@@ -29,17 +29,17 @@ public class GameManager : MonoBehaviour
     [Header("Input Mode")]
     public InputMode CurrentInputMode;
 
-    // ================== Money ==================
+    // ================== نظام الفلوس ==================
     [Header("Money")]
     public int money;
     public delegate void OnMoneyChanged(int newMoney);
     public event OnMoneyChanged onMoneyChanged;
 
-    // ================== Levels ==================
+    // ================== نظام المراحل ==================
     public delegate void OnLevelUnlocked(int unlockedLevel);
     public event OnLevelUnlocked onLevelUnlocked;
 
-    // ================== Lives / Hearts ==================
+    // ================== نظام القلوب والارواح ==================
     [Header("Lives / Hearts")]
     public int maxLives = 3;
     public int currentLives;
@@ -52,20 +52,20 @@ public class GameManager : MonoBehaviour
     public delegate void OnLifeCountdown(float remainingSeconds);
     public event OnLifeCountdown onLifeCountdown;
 
-    // ================== Ducks ==================
+    // ================== نظام البطة ==================
     [Header("Ducks Progress")]
     public int ducksKilled;
     public int ducksToWin;
     public float currentDuckSpeed;
     private bool levelFinished;
 
-    // ================== Levels ==================
+    // ================== نظام المراحل ==================
     [Header("Levels")]
     public LevelData[] levels;
     public int currentLevelIndex;
     public string levelCompleteScene = "LevelComplete";
 
-    // ================== Debug ==================
+    // ================== اعادة ضبط ==================
     [Header("Debug")]
     public bool resetProgress;
 
@@ -104,7 +104,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ================== LEVEL CONTROL ==================
+    // ================== التحكم بالمرحله ==================
     public void StartLevel()
     {
         if (currentLevelIndex < 0 || currentLevelIndex >= levels.Length) return;
@@ -179,7 +179,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ================== Money ==================
+    // ================== نظام المرحلة ==================
     public void AddMoney(int amount)
     {
         money += amount;
@@ -203,7 +203,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    // ================== LIVES ==================
+    // ================== نظام القلوب ==================
     public void LoseLife(int amount)
     {
         currentLives -= amount;
@@ -253,7 +253,7 @@ public class GameManager : MonoBehaviour
         nextLifeTime = PlayerPrefs.GetFloat("NextLifeTime", Time.time);
     }
 
-    // ================== INPUT MODE ==================
+    // ================== نظام وضع الإدخال ==================
     public void SetInputMode(InputMode mode)
     {
         CurrentInputMode = mode;
@@ -266,7 +266,7 @@ public class GameManager : MonoBehaviour
         CurrentInputMode = (InputMode)PlayerPrefs.GetInt("InputMode", 0);
     }
 
-    // ================== RESET ==================
+    // ================== اعادة ضبط البيانات ==================
     public void ResetProgress()
     {
         money = 0;
@@ -285,7 +285,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("Progress Reset");
     }
 
-    // ================== SCENE LOADED ==================
+    // ================== نظام التنقل بين السينات ==================
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         for (int i = 0; i < levels.Length; i++)
