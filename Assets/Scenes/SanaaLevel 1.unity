@@ -2589,6 +2589,7 @@ MonoBehaviour:
   notEnoughMoneyCanvas: {fileID: 551220829}
   pausePanel: {fileID: 349201216}
   pauseCanvas: {fileID: 349201218}
+  sceneName: Map
   scene: Anger
   fadeDuration: 0.4
   moneyUI: {fileID: 0}

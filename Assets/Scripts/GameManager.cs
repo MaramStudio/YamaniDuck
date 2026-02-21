@@ -35,6 +35,10 @@ public class GameManager : MonoBehaviour
     public delegate void OnMoneyChanged(int newMoney);
     public event OnMoneyChanged onMoneyChanged;
 
+    // ================== Levels ==================
+    public delegate void OnLevelUnlocked(int unlockedLevel);
+    public event OnLevelUnlocked onLevelUnlocked;
+
     // ================== Lives / Hearts ==================
     [Header("Lives / Hearts")]
     public int maxLives = 3;
@@ -135,6 +139,8 @@ public class GameManager : MonoBehaviour
         {
             PlayerPrefs.SetInt("UnlockedLevel", currentLevelIndex);
             PlayerPrefs.Save();
+            onLevelUnlocked?.Invoke(currentLevelIndex);
+            Debug.Log($"تم فتح المرحلة {currentLevelIndex + 1}!");
         }
 
         if (currentLevelIndex < levels.Length)

@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
     [Header("Pause Panel")]
     public GameObject pausePanel;
     public CanvasGroup pauseCanvas;
+    public string sceneName;
 
     [Header("Settings")]
     public string scene;
@@ -122,7 +123,7 @@ public class UIManager : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Main");
+        SceneManager.LoadScene(sceneName);
     }
 
     // ================= Fade =================

@@ -13,6 +13,20 @@ public class CharacterShopItem : MonoBehaviour
     void Start()
     {
         Refresh();
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.onLevelUnlocked += OnLevelUnlocked;
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.onLevelUnlocked -= OnLevelUnlocked;
+    }
+
+    void OnLevelUnlocked(int unlockedLevel)
+    {
+        Refresh();
     }
 
     public void Refresh()

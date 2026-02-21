@@ -135,7 +135,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lifeTime: 2.8
-  direction: -1
 --- !u!58 &8164025674406239465
 CircleCollider2D:
   m_ObjectHideFlags: 0

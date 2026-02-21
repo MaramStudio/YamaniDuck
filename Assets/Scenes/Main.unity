@@ -171,10 +171,10 @@ MonoBehaviour:
     ducksToWin: 20
     duckSpeed: 13
   - sceneName: SanaaLevel 4
-    ducksToWin: 30
+    ducksToWin: 25
     duckSpeed: 14
   - sceneName: SanaaLevel 5
-    ducksToWin: 50
+    ducksToWin: 30
     duckSpeed: 16
   currentLevelIndex: 9
   levelCompleteScene: Win
