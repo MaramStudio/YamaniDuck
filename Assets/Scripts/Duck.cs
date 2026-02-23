@@ -10,6 +10,8 @@ public enum KillType
 public class Duck : MonoBehaviour
 {
     public int coinReward = 10;
+    public AudioClip deathClip;
+    public float deathVolume = 1f;
 
     public void Die(KillType type = KillType.Danger)
     {
@@ -19,6 +21,12 @@ public class Duck : MonoBehaviour
         }
 
         GameManager.Instance.DuckKilled(type);
+
+        if (deathClip != null)
+        {
+            AudioSource.PlayClipAtPoint(deathClip, transform.position, deathVolume);
+        }
+
         Destroy(gameObject);
     }
 }

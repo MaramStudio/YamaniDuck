@@ -647,7 +647,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: a114e22c05cfbb04497258324212fe19, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.75
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2713,6 +2713,7 @@ MonoBehaviour:
   notEnoughMoneyCanvas: {fileID: 551220829}
   pausePanel: {fileID: 349201216}
   pauseCanvas: {fileID: 349201218}
+  sceneName: Map
   scene: Anger
   fadeDuration: 0.4
   moneyUI: {fileID: 0}

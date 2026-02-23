@@ -122,6 +122,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coinReward: 10
+  deathClip: {fileID: 8300000, guid: 1ae85f7e08822904d8fd764a8c0d8819, type: 3}
+  deathVolume: 1
 --- !u!114 &711581666134977507
 MonoBehaviour:
   m_ObjectHideFlags: 0
